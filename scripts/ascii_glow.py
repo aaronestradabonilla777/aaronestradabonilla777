@@ -255,7 +255,7 @@ def gen_hero_sequence(fonts: dict) -> tuple[list[Image.Image], list[Image.Image]
     PLAY_H = R_BOT - R_TOP
 
     nc_imgs = extract_webp_images(ASSETS_DIR / "night-city.svg")
-    crew_imgs = extract_webp_images(ASSETS_DIR / "night-city-crew.svg")
+    crew_imgs = [Image.open(ASSETS_DIR / "sources" / name).convert("RGB") for name in ("crew.webp", "david.webp")]
 
     # Left-side dystopian skyline backdrop (x=0..520, y=0..270)
     canyon = nc_imgs[1].resize((W, 276), Image.Resampling.LANCZOS).crop((0, 0, W, H))
@@ -1105,7 +1105,7 @@ def gen_linkedin_tile(fonts: dict) -> Image.Image:
     COLS, ROWS = W // DX, H // DY
     R_TOP, R_BOT = 4, 24
 
-    src = extract_webp_images(ASSETS_DIR / "contacto.svg")[0]  # 1280x453
+    src = Image.open(ASSETS_DIR / "sources" / "harbour.webp").convert("RGB")  # 1280x453
     crop = src.resize((W, 170), Image.Resampling.LANCZOS).crop((0, 0, W, H))
     rgb_g, lum_g, edg_g = quantize_ascii_grid(crop, COLS, ROWS, gamma=0.72, edge_weight=0.55)
     base_fg, base_gl = render_static_ascii_cache(
